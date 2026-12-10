@@ -1,0 +1,14 @@
+# Obsidian transient & local workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Quartz local build artifacts (jika preview lokal)
+public/
+.quartz-cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

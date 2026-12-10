@@ -1,0 +1,46 @@
+extends: default
+
+configuration:
+  pageTitle: Digital Garden
+  pageTitleSuffix: " | Digital Garden"
+  locale: id-ID
+  baseUrl: fahmindra.github.io/obsidian
+  publishAssets: referenced
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+    - .github
+    - quartz
+    - quartz.config.yaml
+    - quartz.lock.json
+    - README.md
+
+plugins:
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      comments: true
+      highlight: true
+      wikilinks: true
+      callouts: true
+      mermaid: true
+      parseTags: true
+      parseBlockReferences: true
+      enableInHtmlEmbed: false
+      enableYouTubeEmbed: true
+      enableVideoEmbed: true
+      enableCheckbox: true
+      foldHeadings: true
+      foldLists: true
+
+  # Ubah menjadi `enabled: true` jika ingin HANYA catatan dengan frontmatter `publish: true` yang diterbitkan.
+  # Secara default (false), semua catatan diterbitkan kecuali yang diberi `draft: true` atau berada di folder `private/`.
+  - source: "@quartz-community/explicit-publish"
+    enabled: false
+
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: https://github.com/fahmindra/obsidian
