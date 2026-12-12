@@ -1,0 +1,1307 @@
+@use "./base.scss";
+
+// ============================================================================
+// Obsidian Publish (https://obsidian.md/help/) — 1:1 Theme & Responsive Layout
+// ============================================================================
+
+:root {
+  // Typography stacks matching Obsidian Publish
+  --ob-font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui, "Inter", "Segoe UI",
+    Roboto, "Helvetica", "Arial", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+    sans-serif;
+  --ob-font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", "Roboto Mono", "DejaVu Sans Mono",
+    "Liberation Mono", Menlo, Monaco, "Consolas", "JetBrains Mono", "Source Code Pro", monospace;
+
+  --bodyFont: var(--ob-font-sans);
+  --headerFont: var(--ob-font-sans);
+  --titleFont: var(--ob-font-sans);
+  --codeFont: var(--ob-font-mono);
+
+  // Obsidian Publish Light Palette
+  --ob-bg-primary: #ffffff;
+  --ob-bg-primary-alt: #fafafa;
+  --ob-bg-secondary: #f6f6f6;
+  --ob-bg-form-field: #efefef;
+  --ob-bg-hover: rgba(0, 0, 0, 0.067);
+  --ob-border: #e4e4e4;
+  --ob-border-hover: #dadada;
+  --ob-border-focus: #bdbdbd;
+  --ob-indent-guide: rgba(0, 0, 0, 0.12);
+  --ob-text-normal: #222222;
+  --ob-text-muted: #5c5c5c;
+  --ob-text-faint: #ababab;
+  --ob-accent: #8a5cf5;
+  --ob-accent-hover: #a68af9;
+  --ob-toggle-bg: #ffffff;
+  --ob-toggle-knob: #ffffff;
+
+  // Dimensions matching Obsidian Help
+  --ob-page-width: 800px;
+  --ob-page-side-padding: 48px;
+  --ob-sidebar-left-width: 280px;
+  --ob-sidebar-right-width: 300px;
+  --ob-header-height: 60px;
+  --ob-radius-s: 4px;
+  --ob-radius-m: 8px;
+
+  // Obsidian Callout colors (Light)
+  --ob-callout-note: 8, 109, 221;
+  --ob-callout-tip: 0, 191, 188;
+  --ob-callout-success: 8, 185, 78;
+  --ob-callout-warning: 236, 117, 0;
+  --ob-callout-danger: 233, 49, 71;
+  --ob-callout-example: 120, 82, 238;
+  --ob-callout-quote: 158, 158, 158;
+}
+
+:root[saved-theme="dark"] {
+  // Obsidian Publish Dark Palette (#101010 from obsidian.md/help/ publish.css)
+  --ob-bg-primary: #101010;
+  --ob-bg-primary-alt: #232323;
+  --ob-bg-secondary: #282828;
+  --ob-bg-form-field: #2e2e2e;
+  --ob-bg-hover: rgba(255, 255, 255, 0.067);
+  --ob-border: #333333;
+  --ob-border-hover: #3f3f3f;
+  --ob-border-focus: #555555;
+  --ob-indent-guide: rgba(255, 255, 255, 0.12);
+  --ob-text-normal: #dadada;
+  --ob-text-muted: #b3b3b3;
+  --ob-text-faint: #666666;
+  --ob-accent: #a68af9;
+  --ob-accent-hover: #c5b3fb;
+  --ob-toggle-bg: #2e2e2e;
+  --ob-toggle-knob: #ffffff;
+
+  // Obsidian Callout colors (Dark)
+  --ob-callout-note: 2, 122, 255;
+  --ob-callout-tip: 83, 223, 221;
+  --ob-callout-success: 68, 207, 110;
+  --ob-callout-warning: 233, 151, 63;
+  --ob-callout-danger: 251, 70, 76;
+  --ob-callout-example: 168, 130, 255;
+  --ob-callout-quote: 158, 158, 158;
+}
+
+// ============================================================================
+// Base Document & Typography
+// ============================================================================
+
+html {
+  background-color: var(--ob-bg-primary);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  width: 100%;
+}
+
+body {
+  background-color: var(--ob-bg-primary);
+  color: var(--ob-text-normal);
+  font-family: var(--ob-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ob-accent) 28%, transparent);
+  color: var(--ob-text-normal);
+}
+
+// Subtle Obsidian-style scrollbars
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ob-border) transparent;
+}
+
+// ============================================================================
+// Layout Grid — Desktop (>1000px), Tablet (801px-1000px), Mobile (<=800px)
+// ============================================================================
+
+.page {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+
+.page > #quartz-body {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  column-gap: 0;
+  row-gap: 0;
+  // Standard desktop (1001px - 1360px)
+  grid-template-columns: var(--ob-sidebar-left-width) minmax(0, 1fr) var(--ob-sidebar-right-width);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "grid-sidebar-left grid-header grid-sidebar-right"
+    "grid-sidebar-left grid-center grid-sidebar-right"
+    "grid-sidebar-left grid-footer grid-sidebar-right";
+
+  // Wide desktop (>1360px): expand sidebars symmetrically like obsidian.md/help/
+  @media (min-width: 1361px) {
+    grid-template-columns:
+      minmax(var(--ob-sidebar-left-width), calc((100vw - var(--ob-page-width)) / 2))
+      minmax(0, var(--ob-page-width))
+      minmax(var(--ob-sidebar-right-width), calc((100vw - var(--ob-page-width)) / 2));
+  }
+
+  // Tablet (801px - 1000px): keep left sidebar, hide right panel (except fixed theme toggle)
+  @media (min-width: 801px) and (max-width: 1000px) {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+    padding: 0;
+  }
+
+  // Mobile (<=800px): sticky top header + single-column content + slide-in drawer
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "grid-sidebar-left"
+      "grid-header"
+      "grid-center"
+      "grid-footer";
+    padding: 0;
+  }
+}
+
+// ============================================================================
+// Left Sidebar (Logo + Pill Search + Clean Explorer Tree)
+// ============================================================================
+
+.page > #quartz-body > .sidebar.left {
+  grid-area: grid-sidebar-left;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--ob-bg-primary);
+  border-right: none;
+  padding: 32px 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  z-index: 20;
+
+  @media (min-width: 801px) and (max-width: 1000px) {
+    padding: 28px 14px 24px 18px;
+  }
+
+  // Mobile Sticky Header Bar (matches obsidian.md/help/ 60px top bar)
+  @media (max-width: 800px) {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--ob-header-height);
+    max-height: var(--ob-header-height);
+    width: 100%;
+    padding: 0 20px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--ob-border);
+    background-color: var(--ob-bg-primary);
+    overflow: visible;
+    z-index: 100;
+  }
+}
+
+// Site Logo / Title with Obsidian Gem SVG Icon
+.page-title {
+  margin: 0 0 24px 0;
+  padding: 0;
+  font-family: var(--ob-font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  flex-shrink: 0;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ob-text-normal);
+    text-decoration: none;
+    font-weight: 700;
+    transition: opacity 0.15s ease;
+
+    &:hover {
+      color: var(--ob-text-normal);
+      opacity: 0.85;
+    }
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      // Faceted Obsidian purple gem SVG
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0.1' y1='0.1' x2='0.9' y2='0.9'%3E%3Cstop offset='0' stop-color='%23c8a5ff'/%3E%3Cstop offset='0.45' stop-color='%238a5cf5'/%3E%3Cstop offset='1' stop-color='%234c1d95'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0.2' y1='0' x2='0.8' y2='1'%3E%3Cstop offset='0' stop-color='%23e2d1ff'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d28d9'/%3E%3Cstop offset='1' stop-color='%233b0764'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M42.8 4.4c1.3.7 2.2 1.9 2.6 3.3l7.9 25.1c.5 1.7.1 3.5-1.1 4.8L38.9 56.1c-1.4 1.9-3.9 2.6-6.1 1.7L18.1 52c-1.8-.7-3.1-2.3-3.4-4.2l-3.9-23.6c-.3-1.7.3-3.4 1.6-4.5L35.9 4.7c2-1.3 4.6-1.4 6.9-.3z' fill='url(%23a)'/%3E%3Cpath d='M39.5 4.2L21.5 22.8l14.9 10.6 15.8 3.9-7.9-25.1c-.4-1.4-1.3-2.6-2.6-3.3-.7-.4-1.5-.6-2.2-.7z' fill='url(%23b)' opacity='0.9'/%3E%3Cpath d='M21.5 22.8L14.7 47.8c.3 1.9 1.6 3.5 3.4 4.2l14.7 5.8c.8.3 1.7.4 2.5.3l1.1-24.7-14.9-10.6z' fill='url(%23c)' opacity='0.85'/%3E%3Cpath d='M36.4 33.4l-1.1 24.7c1.4-.2 2.7-.9 3.6-2l13.3-18.5-15.8-4.2z' fill='%239f7aea' opacity='0.65'/%3E%3C/svg%3E");
+    }
+  }
+
+  @media (max-width: 800px) {
+    margin: 0;
+    order: 1;
+    font-size: 19px;
+  }
+}
+
+// Mobile spacer
+.sidebar.left > .mobile-only {
+  @media (max-width: 800px) {
+    order: 2;
+    flex: 1 1 auto;
+    display: flex;
+  }
+}
+
+// Pill Search Bar (identical to obsidian.md/help/)
+.sidebar.left .search {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 12px 0;
+  flex-shrink: 0;
+
+  > .search-button {
+    width: 100%;
+    height: 32px;
+    padding: 0 12px 0 8px;
+    border-radius: 32px;
+    background-color: var(--ob-bg-form-field);
+    border: 1px solid var(--ob-border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ob-text-faint);
+    font-size: 14px;
+    font-weight: 400;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--ob-border-hover);
+      background-color: var(--ob-bg-secondary);
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      margin: 0 2px 0 2px;
+
+      .search-path {
+        stroke: var(--ob-text-faint);
+        stroke-width: 1.8px;
+      }
+    }
+
+    > p {
+      margin: 0;
+      color: var(--ob-text-faint);
+      font-size: 14px;
+      font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  // Mobile search button in top header (leaves clean slot for theme toggle)
+  @media (max-width: 800px) {
+    order: 3;
+    width: auto;
+    flex: 0 0 auto;
+    margin: 0 60px 0 0;
+
+    > .search-button {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      background-color: transparent;
+      border-color: transparent;
+
+      &:hover {
+        background-color: var(--ob-bg-hover);
+        border-color: transparent;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        min-width: 18px;
+        margin: 0;
+
+        .search-path {
+          stroke: var(--ob-text-muted);
+        }
+      }
+
+      > p {
+        display: none;
+      }
+    }
+  }
+}
+
+// Search Modal Overlay Refinement
+.search > .search-container > .search-space {
+  > input {
+    border-radius: var(--ob-radius-m);
+    border: 1px solid var(--ob-border);
+    background-color: var(--ob-bg-primary);
+    color: var(--ob-text-normal);
+    font-family: var(--ob-font-sans);
+
+    &:focus {
+      border-color: var(--ob-accent);
+      outline: none;
+    }
+  }
+
+  > .search-layout {
+    border-radius: var(--ob-radius-m);
+    border: 1px solid var(--ob-border);
+    background-color: var(--ob-bg-primary);
+
+    .result-card {
+      border-bottom: 1px solid var(--ob-border);
+
+      &:hover,
+      &:focus,
+      &.focus {
+        background-color: var(--ob-bg-hover);
+      }
+    }
+  }
+}
+
+// Explorer File Tree (identical to obsidian.md/help/)
+.sidebar.left .explorer {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+
+  // Hide redundant "Penjelajah" heading on desktop/tablet
+  @media (min-width: 801px) {
+    button.desktop-explorer {
+      display: none !important;
+    }
+
+    > .explorer-content,
+    &.collapsed > .explorer-content {
+      display: block !important;
+      visibility: visible !important;
+      transform: none !important;
+      max-height: none !important;
+      flex: 1 1 auto;
+      overflow-y: auto;
+      margin-top: 0;
+      padding: 4px 0 32px 0;
+    }
+  }
+
+  // Mobile Hamburger Button & Slide-in Drawer
+  @media (max-width: 800px) {
+    order: 10;
+    flex: 0 0 auto;
+    height: auto;
+    align-self: center;
+    margin: 0;
+    overflow: visible;
+
+    button.mobile-explorer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: var(--ob-radius-s);
+      color: var(--ob-text-normal);
+      z-index: 105;
+
+      &:hover {
+        background-color: var(--ob-bg-hover);
+      }
+
+      svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--ob-text-normal);
+      }
+    }
+
+    > .explorer-content {
+      position: fixed;
+      top: var(--ob-header-height);
+      left: 0;
+      width: 100vw;
+      max-width: 100vw;
+      height: calc(100dvh - var(--ob-header-height));
+      max-height: calc(100dvh - var(--ob-header-height));
+      padding: 16px 20px 32px 20px;
+      background-color: var(--ob-bg-primary);
+      border-top: none;
+      overflow-y: auto;
+      z-index: 95;
+      transition: transform 0.22s ease, visibility 0.22s ease;
+    }
+
+    &.collapsed > .explorer-content {
+      visibility: hidden;
+      transform: translateX(-100vw);
+    }
+
+    &:not(.collapsed) > .explorer-content {
+      visibility: visible;
+      transform: translateX(0);
+    }
+  }
+}
+
+// Explorer Tree Items, Folders, Guide Lines & Active Pill
+.explorer-content {
+  ul.explorer-ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 1px 0;
+  }
+
+  // Leaf note items
+  ul li > a {
+    display: block;
+    padding: 5px 10px;
+    border-radius: var(--ob-radius-m);
+    font-family: var(--ob-font-sans);
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--ob-text-muted);
+    opacity: 1;
+    text-decoration: none;
+    background-color: transparent;
+    transition: color 0.12s ease, background-color 0.12s ease;
+
+    @media (max-width: 800px) {
+      font-size: 15px;
+      padding: 7px 10px;
+    }
+
+    &:hover {
+      color: var(--ob-text-normal);
+      background-color: var(--ob-bg-hover);
+    }
+
+    &.active {
+      color: var(--ob-text-normal);
+      background-color: var(--ob-bg-hover);
+      font-weight: 400;
+      opacity: 1;
+    }
+  }
+
+  // Folder rows
+  .folder-container {
+    padding: 5px 8px 5px 4px;
+    border-radius: var(--ob-radius-m);
+    font-family: var(--ob-font-sans);
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--ob-text-normal);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    transition: background-color 0.12s ease, color 0.12s ease;
+
+    @media (max-width: 800px) {
+      font-size: 15px;
+      padding: 7px 8px 7px 4px;
+    }
+
+    &:hover {
+      color: var(--ob-text-normal);
+      background-color: var(--ob-bg-hover);
+    }
+
+    .folder-icon {
+      color: var(--ob-text-faint);
+      margin-right: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+
+      svg {
+        width: 12px;
+        height: 12px;
+        stroke-width: 2.2px;
+      }
+
+      &:hover {
+        color: var(--ob-text-normal);
+      }
+    }
+
+    div > a,
+    div > button,
+    div > button span {
+      color: var(--ob-text-normal);
+      font-family: var(--ob-font-sans);
+      font-size: inherit;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    div > button:focus:not(:focus-visible),
+    div > a:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    div > button:focus-visible,
+    div > a:focus-visible {
+      outline: 2px solid var(--ob-accent);
+      outline-offset: 2px;
+      border-radius: var(--ob-radius-s);
+    }
+  }
+
+  ul li > a:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ul li > a:focus-visible {
+    outline: 2px solid var(--ob-accent);
+    outline-offset: 2px;
+  }
+
+  // Vertical indentation guide inside folders
+  .folder-outer > ul {
+    border-left: 1px solid var(--ob-indent-guide);
+    margin-left: 11px;
+    padding-left: 10px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+}
+
+// ============================================================================
+// Center Column (Article Header, Prose, Headings, Links, Code, Callouts, Backlinks)
+// ============================================================================
+
+.page > #quartz-body > .page-header {
+  grid-area: grid-header;
+  margin: 0;
+  padding: 28px var(--ob-page-side-padding) 0 var(--ob-page-side-padding);
+  max-width: var(--ob-page-width);
+  width: 100%;
+  box-sizing: border-box;
+  justify-self: center;
+
+  @media (min-width: 801px) and (max-width: 1000px) {
+    padding: 36px 36px 0 36px;
+  }
+
+  @media (max-width: 800px) {
+    padding: 24px 24px 0 24px;
+  }
+
+  .article-title {
+    margin: 0 0 18px 0;
+    padding: 0;
+    border-bottom: none;
+    font-family: var(--ob-font-sans);
+    font-size: 2.6em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--ob-text-normal);
+
+    @media (max-width: 800px) {
+      font-size: 2em;
+    }
+  }
+}
+
+.page > #quartz-body > .center {
+  grid-area: grid-center;
+  padding: 0 var(--ob-page-side-padding) 48px var(--ob-page-side-padding);
+  max-width: var(--ob-page-width);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-self: center;
+  margin: 0;
+
+  @media (min-width: 801px) and (max-width: 1000px) {
+    padding: 0 36px 48px 36px;
+  }
+
+  @media (max-width: 800px) {
+    padding: 0 24px 48px 24px;
+  }
+
+  > hr {
+    display: none;
+  }
+}
+
+// Prose Typography & Markdown Elements
+.center article {
+  font-family: var(--ob-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ob-text-normal);
+
+  p,
+  li,
+  td,
+  th {
+    color: var(--ob-text-normal);
+    line-height: 1.6;
+  }
+
+  p {
+    margin: 0 0 1em 0;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+    color: var(--ob-text-normal);
+  }
+
+  // Headings matching obsidian.md/help/ (with crisp bottom dividers on H1/H2)
+  h1 {
+    font-size: 1.618em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--ob-text-normal);
+    margin: 1.5em 0 0.6em 0;
+    padding-bottom: 0.45em;
+    border-bottom: 1px solid var(--ob-border);
+  }
+
+  h2 {
+    font-size: 1.462em;
+    font-weight: 680;
+    line-height: 1.25;
+    letter-spacing: -0.011em;
+    color: var(--ob-text-normal);
+    margin: 1.6em 0 0.6em 0;
+    padding-bottom: 0.45em;
+    border-bottom: 1px solid var(--ob-border);
+  }
+
+  h3 {
+    font-size: 1.318em;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.008em;
+    color: var(--ob-text-normal);
+    margin: 1.35em 0 0.4em 0;
+  }
+
+  h4 {
+    font-size: 1.125em;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ob-text-normal);
+    margin: 1.2em 0 0.35em 0;
+  }
+
+  // Obsidian Publish Links: normal text color + purple underline + purple hover
+  a:not(.role-anchor):not([aria-hidden="true"]) {
+    color: var(--ob-text-normal);
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: var(--ob-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+    &:hover {
+      color: var(--ob-accent);
+      text-decoration-color: var(--ob-accent-hover);
+    }
+
+    &.internal {
+      background-color: transparent;
+      padding: 0;
+      border-radius: 0;
+      line-height: inherit;
+    }
+
+    &.tag-link {
+      color: var(--ob-accent);
+      text-decoration: none;
+      background-color: color-mix(in srgb, var(--ob-accent) 12%, transparent);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.875em;
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--ob-accent) 20%, transparent);
+      }
+    }
+
+    &.external .external-icon > path {
+      fill: var(--ob-text-muted);
+    }
+  }
+
+  // Inline code & code blocks matching obsidian.md/help/
+  code {
+    font-family: var(--ob-font-mono);
+    font-size: 0.875em;
+    color: var(--ob-text-normal);
+    background-color: var(--ob-bg-primary-alt);
+    border: none;
+    border-radius: var(--ob-radius-s);
+    padding: 0.15em 0.35em;
+  }
+
+  pre {
+    background-color: var(--ob-bg-primary-alt);
+    border: none;
+    border-radius: var(--ob-radius-m);
+    padding: 12px 16px;
+    margin: 1em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    > code {
+      background-color: transparent;
+      padding: 0;
+      font-size: 0.875em;
+      line-height: 1.5;
+      overflow-y: hidden;
+    }
+  }
+
+  // Blockquotes
+  blockquote {
+    margin: 1em 0;
+    padding: 0.25em 0 0.25em 1.2em;
+    border-left: 2px solid var(--ob-accent);
+    color: var(--ob-text-muted);
+    background: transparent;
+  }
+
+  // Tables
+  .table-container {
+    overflow-x: auto;
+    margin: 1.25em 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375em;
+
+    th,
+    td {
+      border: 1px solid var(--ob-border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--ob-bg-primary-alt);
+      font-weight: 600;
+    }
+  }
+
+  // Lists
+  ul,
+  ol {
+    padding-left: 1.5em;
+    margin: 0.5em 0 1em 0;
+
+    li {
+      margin: 0.25em 0;
+    }
+
+    li::marker {
+      color: var(--ob-text-faint);
+    }
+  }
+
+  // Horizontal rule
+  hr {
+    border: none;
+    border-top: 1px solid var(--ob-border);
+    margin: 2em 0;
+  }
+
+  // Images & Mermaid diagrams
+  img,
+  svg.mermaid {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--ob-radius-m);
+  }
+}
+
+// ============================================================================
+// Obsidian Publish Callouts (exact colors & borderless 10% tinted style)
+// ============================================================================
+
+.callout {
+  --callout-rgb: var(--ob-callout-note);
+  border: none !important;
+  border-radius: var(--ob-radius-m) !important;
+  padding: 12px 16px 12px 20px !important;
+  margin: 1.15em 0 !important;
+  background-color: rgba(var(--callout-rgb), 0.1) !important;
+  box-shadow: none !important;
+
+  &[data-callout="abstract"],
+  &[data-callout="summary"],
+  &[data-callout="tldr"],
+  &[data-callout="tip"],
+  &[data-callout="hint"],
+  &[data-callout="important"] {
+    --callout-rgb: var(--ob-callout-tip);
+  }
+
+  &[data-callout="success"],
+  &[data-callout="check"],
+  &[data-callout="done"] {
+    --callout-rgb: var(--ob-callout-success);
+  }
+
+  &[data-callout="question"],
+  &[data-callout="help"],
+  &[data-callout="faq"],
+  &[data-callout="warning"],
+  &[data-callout="caution"],
+  &[data-callout="attention"] {
+    --callout-rgb: var(--ob-callout-warning);
+  }
+
+  &[data-callout="failure"],
+  &[data-callout="fail"],
+  &[data-callout="missing"],
+  &[data-callout="danger"],
+  &[data-callout="error"],
+  &[data-callout="bug"] {
+    --callout-rgb: var(--ob-callout-danger);
+  }
+
+  &[data-callout="example"] {
+    --callout-rgb: var(--ob-callout-example);
+  }
+
+  &[data-callout="quote"],
+  &[data-callout="cite"] {
+    --callout-rgb: var(--ob-callout-quote);
+  }
+
+  .callout-title {
+    color: rgb(var(--callout-rgb)) !important;
+    font-weight: 600;
+    line-height: 1.35;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .callout-icon {
+    --color: rgb(var(--callout-rgb));
+  }
+
+  .callout-content {
+    color: var(--ob-text-normal);
+
+    > :first-child {
+      margin-top: 0.45em;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ============================================================================
+// Backlinks Footer inside Center Column (matches obsidian.md/help/ .mod-footer)
+// ============================================================================
+
+.center .backlinks {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ob-border);
+
+  > h3 {
+    font-family: var(--ob-font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ob-text-normal);
+    margin: 0 0 10px 0;
+    letter-spacing: normal;
+  }
+
+  > ul.overflow {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: none;
+
+    > li {
+      margin: 4px 0;
+
+      > a {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--ob-text-normal);
+        text-decoration: underline;
+        text-decoration-color: var(--ob-accent);
+        text-underline-offset: 2px;
+        background-color: transparent;
+        padding: 0;
+
+        &:hover {
+          color: var(--ob-accent);
+        }
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Right Sidebar (Theme Toggle Pill + Interactive Graph + "On this page" TOC)
+// ============================================================================
+
+.page > #quartz-body > .sidebar.right {
+  grid-area: grid-sidebar-right;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  box-sizing: border-box;
+  background-color: transparent;
+  border-left: none;
+  padding: 32px 24px 48px 24px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  width: 100%;
+
+  // Ensure standard desktop 1001px-1200px keeps true 3-column right sidebar
+  @media (min-width: 1001px) and (max-width: 1200px) {
+    position: sticky;
+    height: 100vh;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 32px 20px 48px 20px;
+
+    > * {
+      flex: 0 0 auto;
+      max-height: none;
+    }
+
+    > .toc {
+      display: flex !important;
+    }
+  }
+
+  // Tablet & Mobile (<=1000px): hide graph & TOC like obsidian.md/help/,
+  // while keeping the Darkmode pill toggle fixed & accessible at top-right!
+  @media (max-width: 1000px) {
+    position: static;
+    height: 0;
+    width: 0;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    border: none;
+
+    > .graph,
+    > .toc,
+    > .backlinks {
+      display: none !important;
+    }
+  }
+}
+
+// Obsidian Publish 50×22px Pill Dark/Light Mode Switch
+button.darkmode {
+  align-self: flex-end;
+  width: 50px;
+  height: 22px;
+  min-width: 50px;
+  padding: 0;
+  margin: 0 0 14px 0;
+  border-radius: 9999px;
+  border: 1px solid var(--ob-border);
+  background-color: var(--ob-toggle-bg);
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ob-border-hover);
+  }
+
+  // Sliding circular thumb
+  &::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--ob-toggle-knob);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+    box-sizing: border-box;
+  }
+
+  svg {
+    width: 13px;
+    height: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: var(--ob-text-normal);
+    pointer-events: none;
+  }
+
+  > .dayIcon {
+    left: auto;
+    right: 5px;
+  }
+
+  > .nightIcon {
+    left: 5px;
+    right: auto;
+  }
+
+  // Tablet pinned top-right
+  @media (min-width: 801px) and (max-width: 1000px) {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    margin: 0;
+    z-index: 40;
+  }
+
+  // Mobile inside the 60px top header bar (between Search and Hamburger)
+  @media (max-width: 800px) {
+    position: fixed;
+    top: 19px;
+    right: 62px;
+    margin: 0;
+    z-index: 105;
+  }
+}
+
+:root[saved-theme="dark"] button.darkmode::after {
+  transform: translateX(28px);
+  border-color: transparent;
+}
+
+// Interactive Graph Box (260px height, 8px radius, no heading above it)
+.sidebar.right .graph {
+  width: 100%;
+  margin: 0;
+
+  > h3 {
+    display: none;
+  }
+
+  > .graph-outer {
+    height: 260px;
+    margin: 0;
+    border-radius: var(--ob-radius-m);
+    border: 1px solid var(--ob-border);
+    background-color: var(--ob-bg-primary);
+
+    > .global-graph-icon {
+      color: var(--ob-text-muted);
+      opacity: 0.7;
+
+      &:hover {
+        opacity: 1;
+        background-color: var(--ob-bg-hover);
+      }
+    }
+  }
+}
+
+// Table of Contents ("Daftar Isi" / "On this page")
+.sidebar.right .toc {
+  margin-top: 28px;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  button.toc-header {
+    margin-bottom: 10px;
+    cursor: default;
+
+    h3 {
+      font-family: var(--ob-font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ob-text-normal);
+      margin: 0;
+      letter-spacing: normal;
+    }
+
+    .fold {
+      display: none;
+    }
+  }
+
+  ul.toc-content.overflow {
+    margin: 0;
+    padding: 0 0 0 12px;
+    border-left: 1px solid var(--ob-indent-guide);
+    list-style: none;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+
+    > li {
+      margin: 0;
+      padding: 3px 0;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+
+      &.depth-0 {
+        padding-left: 0;
+      }
+
+      &.depth-1 {
+        padding-left: 12px;
+      }
+
+      &.depth-2 {
+        padding-left: 24px;
+      }
+
+      > a {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-family: var(--ob-font-sans);
+        font-size: 14px;
+        line-height: 1.35;
+        font-weight: 400;
+        color: var(--ob-text-muted);
+        opacity: 1;
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        &:hover,
+        &.in-view {
+          color: var(--ob-text-normal);
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+// ============================================================================
+// Subtle Fixed Bottom-Right Footer (matches obsidian.md/help/ .site-footer)
+// ============================================================================
+
+.page > #quartz-body > footer {
+  position: fixed;
+  bottom: 14px;
+  right: 20px;
+  z-index: 15;
+  margin: 0;
+  padding: 4px 8px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  text-align: right;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 1;
+  background-color: var(--ob-bg-primary);
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ob-text-faint);
+
+    a {
+      color: var(--ob-text-faint);
+      font-weight: 400;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--ob-accent);
+      }
+    }
+  }
+
+  ul {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    display: none;
+  }
+}
+
+// ============================================================================
+// Popover Preview Refinement
+// ============================================================================
+
+.popover > .popover-inner {
+  background-color: var(--ob-bg-primary);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius-m);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}

@@ -15,6 +15,34 @@ configuration:
     - quartz.config.yaml
     - quartz.lock.json
     - README.md
+  theme:
+    fontOrigin: googleFonts
+    cdnCaching: true
+    typography:
+      header: Inter
+      body: Inter
+      code: JetBrains Mono
+    colors:
+      lightMode:
+        light: "#ffffff"
+        lightgray: "#e4e4e4"
+        gray: "#727272"
+        darkgray: "#222222"
+        dark: "#222222"
+        secondary: "#8a5cf5"
+        tertiary: "#a68af9"
+        highlight: "rgba(138, 92, 245, 0.12)"
+        textHighlight: "rgba(255, 208, 0, 0.4)"
+      darkMode:
+        light: "#101010"
+        lightgray: "#333333"
+        gray: "#888888"
+        darkgray: "#dadada"
+        dark: "#dadada"
+        secondary: "#a68af9"
+        tertiary: "#c5b3fb"
+        highlight: "rgba(166, 138, 249, 0.15)"
+        textHighlight: "rgba(255, 208, 0, 0.35)"
 
 plugins:
   - source: "@quartz-community/obsidian-flavored-markdown"
@@ -39,8 +67,99 @@ plugins:
   - source: "@quartz-community/explicit-publish"
     enabled: false
 
+  # Tata letak & komponen identik dengan https://obsidian.md/help/
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+
+  - source: "@quartz-community/content-meta"
+    enabled: false
+
+  - source: "@quartz-community/note-properties"
+    enabled: false
+
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+
+  - source: "@quartz-community/spacer"
+    enabled: true
+    layout:
+      position: left
+      priority: 15
+      display: mobile-only
+
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: null
+      groupOptions: null
+
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      folderDefaultState: collapsed
+      folderClickBehavior: collapse
+      useSavedState: true
+    layout:
+      position: left
+      priority: 30
+
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: right
+      priority: 5
+      group: null
+      groupOptions: null
+
+  - source: "@quartz-community/graph"
+    enabled: true
+    options:
+      localGraph:
+        showTags: false
+        depth: 2
+        scale: 1.0
+        fontSize: 0.65
+        opacityScale: 1.5
+        focusOnHover: true
+    layout:
+      position: right
+      priority: 10
+
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    options:
+      minEntries: 0
+      maxDepth: 3
+    layout:
+      position: right
+      priority: 20
+
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    options:
+      hideWhenEmpty: true
+    layout:
+      position: afterBody
+      priority: 10
+
   - source: "@quartz-community/footer"
     enabled: true
     options:
       links:
         GitHub: https://github.com/fahmindra/obsidian
+        Discord Community: null
+
+layout:
+  byPageType:
+    folder:
+      positions: null
+    tag:
+      positions: null
