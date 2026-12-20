@@ -1,5 +1,3 @@
-# Panduan Realistis Membangun Pendapatan Penuh Waktu dengan Amazon KDP
-
 **Tautan Video:** https://www.youtube.com/watch?v=EvYrOuXKIkI
 
 ---
