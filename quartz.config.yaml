@@ -78,7 +78,12 @@ plugins:
     enabled: false
 
   - source: "@quartz-community/reader-mode"
-    enabled: false
+    enabled: true
+    layout:
+      position: right
+      priority: 4
+      group: rightToolbar
+      groupOptions: null
 
   - source: "@quartz-community/page-title"
     enabled: true
@@ -116,7 +121,7 @@ plugins:
     layout:
       position: right
       priority: 5
-      group: null
+      group: rightToolbar
       groupOptions: null
 
   - source: "@quartz-community/graph"
@@ -158,6 +163,11 @@ plugins:
         Discord Community: null
 
 layout:
+  groups:
+    rightToolbar:
+      priority: 5
+      direction: row
+      gap: 0.5rem
   byPageType:
     folder:
       positions: null

@@ -1059,14 +1059,153 @@ body {
   }
 }
 
+// Right Sidebar Top Utility Row (Reader Mode + Dark/Light Mode Pill)
+.sidebar.right > .flex-component {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0 0 14px 0;
+
+  > div {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  // Tablet pinned top-right
+  @media (min-width: 801px) and (max-width: 1000px) {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    margin: 0;
+    z-index: 40;
+  }
+
+  // Mobile inside the 60px top header bar (between Search and Hamburger)
+  @media (max-width: 800px) {
+    position: fixed;
+    top: 19px;
+    right: 62px;
+    margin: 0;
+    z-index: 105;
+  }
+}
+
+// Reader Mode Toggle Button (matches https://quartz.jzhao.xyz/ icon, styled for Obsidian Help)
+button.readermode {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--ob-bg-hover);
+
+    svg {
+      fill: var(--ob-text-normal);
+      stroke: var(--ob-text-normal);
+    }
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ob-accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    position: static;
+    top: auto;
+    width: 18px;
+    height: 18px;
+    fill: var(--ob-text-muted);
+    stroke: var(--ob-text-muted);
+    transition: fill 0.15s ease, stroke 0.15s ease;
+  }
+
+  // Reader mode hides desktop/tablet sidebars; keep mobile header uncluttered
+  @media (max-width: 800px) {
+    display: none;
+  }
+}
+
+:root[reader-mode="on"] button.readermode {
+  background-color: color-mix(in srgb, var(--ob-accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--ob-accent) 35%, transparent);
+
+  svg {
+    fill: var(--ob-accent);
+    stroke: var(--ob-accent);
+  }
+}
+
+// Distraction-free Reader Mode behavior (fades sidebars & footer; reveals on hover)
+@media (min-width: 1001px) {
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right,
+  :root[reader-mode="on"] .page > #quartz-body > footer {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left:hover,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left:has(:focus-visible),
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right:hover,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right:has(:focus-visible) {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1000px) {
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left:hover,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left:has(:focus-visible) {
+    opacity: 1;
+  }
+
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right {
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+  }
+
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right:hover,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right:has(:focus-visible) {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left,
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.right {
+    opacity: 1 !important;
+  }
+}
+
 // Obsidian Publish 50×22px Pill Dark/Light Mode Switch
 button.darkmode {
-  align-self: flex-end;
+  align-self: center;
   width: 50px;
   height: 22px;
   min-width: 50px;
   padding: 0;
-  margin: 0 0 14px 0;
+  margin: 0;
   border-radius: 9999px;
   border: 1px solid var(--ob-border);
   background-color: var(--ob-toggle-bg);
@@ -1113,24 +1252,6 @@ button.darkmode {
   > .nightIcon {
     left: 5px;
     right: auto;
-  }
-
-  // Tablet pinned top-right
-  @media (min-width: 801px) and (max-width: 1000px) {
-    position: fixed;
-    top: 24px;
-    right: 24px;
-    margin: 0;
-    z-index: 40;
-  }
-
-  // Mobile inside the 60px top header bar (between Search and Hamburger)
-  @media (max-width: 800px) {
-    position: fixed;
-    top: 19px;
-    right: 62px;
-    margin: 0;
-    z-index: 105;
   }
 }
 
