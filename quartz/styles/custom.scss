@@ -1093,10 +1093,10 @@ body {
   }
 }
 
-// Reader Mode Toggle Button (matches https://quartz.jzhao.xyz/ icon, styled for Obsidian Help)
+// Reader Mode Toggle Button (Obsidian-native Lucide `book-open` outline icon)
 button.readermode {
   width: 28px;
-  height: 28px;
+  height: 26px;
   padding: 0;
   margin: 0;
   border-radius: 6px;
@@ -1108,12 +1108,32 @@ button.readermode {
   justify-content: center;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 
+  svg {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-color: var(--ob-text-muted);
+    transition: background-color 0.15s ease;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v14'/%3E%3Cpath d='M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
   &:hover {
     background-color: var(--ob-bg-hover);
 
-    svg {
-      fill: var(--ob-text-normal);
-      stroke: var(--ob-text-normal);
+    &::before {
+      background-color: var(--ob-text-normal);
     }
   }
 
@@ -1126,16 +1146,6 @@ button.readermode {
     outline-offset: 2px;
   }
 
-  svg {
-    position: static;
-    top: auto;
-    width: 18px;
-    height: 18px;
-    fill: var(--ob-text-muted);
-    stroke: var(--ob-text-muted);
-    transition: fill 0.15s ease, stroke 0.15s ease;
-  }
-
   // Reader mode hides desktop/tablet sidebars; keep mobile header uncluttered
   @media (max-width: 800px) {
     display: none;
@@ -1146,9 +1156,8 @@ button.readermode {
   background-color: color-mix(in srgb, var(--ob-accent) 16%, transparent);
   border-color: color-mix(in srgb, var(--ob-accent) 35%, transparent);
 
-  svg {
-    fill: var(--ob-accent);
-    stroke: var(--ob-accent);
+  &::before {
+    background-color: var(--ob-accent);
   }
 }
 
