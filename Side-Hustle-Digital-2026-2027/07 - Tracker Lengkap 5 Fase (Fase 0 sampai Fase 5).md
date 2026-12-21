@@ -1,24 +1,24 @@
 ---
 title: Tracker Lengkap 5 Fase (Fase 0 sampai Fase 5)
-publish: true
+description: Tabel tracker langkah demi langkah lengkap dari Fase 0 (Infrastruktur), Fase 1 (7 Jalur Utama), Fase 2 (7 Jalur Alternatif), Fase 3 (Audit & Eliminasi), Fase 4 (Sistemasi & Skalabilitas), hingga Fase 5 (Manajemen Kas, Pajak & Aset Jangka Panjang).
 date: 2026-12-21
 tags:
   - side-hustle
   - tracker
   - roadmap
-  - sop
+  - sistemasi
+  - keuangan
+publish: true
 ---
 
-[[00 - Index Side Hustle Digital 2026|← Kembali ke Index]] | Sebelumnya: [[01 - Paket Persiapan Siap Pakai (5 Jalur Alternatif)|Paket Persiapan]] | Selanjutnya: [[03 - Analisis Amazon KDP & 7 Alternatif Baru|Analisis KDP & Alternatif →]]
+[[00 - Index Side Hustle Digital 2026-2027|← Kembali ke Index]] | Sebelumnya: [[06 - Paket Persiapan Siap Pakai (CV, Skrip, Outreach & Prompt)|Paket Persiapan Siap Pakai]] | Selanjutnya: [[08 - Analisis Amazon KDP & 7 Alternatif Baru|Analisis Amazon KDP & 7 Alternatif Baru →]]
 
-# Tracker Lengkap 5 Fase (Fase 0 s.d. Fase 5)
-
----
+# Tracker Lengkap 5 Fase (Fase 0 sampai Fase 5)
 
 ## Fase 0: Persiapan Infrastruktur (Kerjakan Sekali di Awal)
 
 | No | Kategori | Langkah Konkret | Platform / Tools | Target Output | Status |
-| :---: | :--- | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- |
 | 0.1 | **Pencairan USD** | Daftar & verifikasi KTP/Paspor untuk membuka rekening bank virtual AS (*US Receiving Account*). | Payoneer / Wise | *Routing & Account Number* AS aktif | [ ] |
 | 0.2 | **Pencairan Alternatif** | Daftar akun dan hubungkan ke rekening bank lokal Indonesia. | PayPal | Akun terverifikasi & terhubung bank | [ ] |
 | 0.3 | **Pajak Global** | Siapkan nomor NPWP untuk pengisian formulir **W-8BEN** (turunkan potongan pajak AS dari 30% ke 10%). | Catatan pribadi | Data NPWP & alamat bahasa Inggris siap | [ ] |
@@ -29,7 +29,7 @@ tags:
 ## Fase 1: 7 Jalur Utama (Versi Indonesia & Global)
 
 | No | Jalur Side Hustle | Versi | Langkah Konkret Memulai | Platform / Tools | Target Output Pertama | Status |
-| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- | --- |
 | 1.1 | **Clipping** | ID | Daftar platform, gabung 2–3 Discord kreator, unduh *podcast*, potong & pasang *subtitle* dinamis. | Konten.com, CapCut | 2 klip tayang + *submit link* | [ ] |
 | 1.2 | **Clipping** | Global | Daftar Whop (*Content Rewards*), buat akun TikTok/Shorts bahasa Inggris, pilih *campaign* (*budget* >50%). | Whop.com, CapCut | 2 klip EN tayang + *submit link* | [ ] |
 | 1.3 | **Affiliate** | ID | Daftar TikTok Shop Seller Center (individu) & Shopee Affiliate, pilih 1 *micro-niche*, rekam demo barang yang ada di rumah. | TikTok Shop, Shopee | Akun aktif + 1 video keranjang kuning | [ ] |
@@ -49,7 +49,7 @@ tags:
 ## Fase 2: 7 Jalur Alternatif
 
 | No | Jalur Alternatif | Versi | Langkah Konkret Memulai | Platform / Tools | Target Output Pertama | Status |
-| :---: | :--- | :---: | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- | --- |
 | 2.1 | **AI Trainer (RLHF)** | Global | Siapkan CV bahasa Inggris, verifikasi KTP/wajah, kerjakan *assessment* tanpa memakai AI. | Outlier.ai, Alignerr | Lulus *onboarding* & masuk proyek pertama | [ ] |
 | 2.2 | **Website & App Tester** | Global | Daftar pakai email PayPal, instal ekstensi rekam layar, kerjakan *Practice Test* (*thinking out loud*). | UserTesting, uTest | *Practice Test* disetujui kurator | [ ] |
 | 2.3 | **Online Tutor (BIPA)** | Global | Lengkapi profil & jadwal zona waktu luar negeri, rekam video perkenalan 75 detik (EN + ID). | Preply, italki | Profil tutor disetujui & *live* | [ ] |
@@ -59,8 +59,8 @@ tags:
 | 2.7 | **Paid Newsletter** | ID & Global | Tentukan 1 topik kurasi mingguan, siapkan halaman pendaftaran email, tulis & kirim edisi perdana. | Substack, Beehiiv, Utas | Edisi #1 terbit + *link* disebar di medsos | [ ] |
 
 ### Aturan Pakai Tracker
-* **Di Obsidian:** Salin seluruh tabel di atas ke catatan baru; ganti `[ ]` menjadi `[x]` atau `✅` setiap kali satu baris selesai dieksekusi.
-* **Di Google Sheets / Excel:** Salin per tabel, lalu ubah kolom **Status** menjadi fitur *Insert > Checkbox* agar persentase progres bisa dihitung otomatis dengan rumus `=COUNTIF(F2:F25; TRUE)/COUNTA(F2:F25)`.
+- **Di Obsidian:** Salin seluruh tabel di atas ke catatan baru; ganti `[ ]` menjadi `[x]` atau `✅` setiap kali satu baris selesai dieksekusi.
+- **Di Google Sheets / Excel:** Salin per tabel, lalu ubah kolom **Status** menjadi fitur *Insert > Checkbox* agar persentase progres bisa dihitung otomatis dengan rumus `=COUNTIF(F2:F25; TRUE)/COUNTA(F2:F25)`.
 
 ---
 
@@ -69,7 +69,7 @@ tags:
 Setelah seluruh jalur di Fase 1 dan Fase 2 sempat dijalankan, fase ini bertujuan memangkas jalur yang tidak menghasilkan agar energi Anda hanya terpusat pada **2–3 jalur pemenang**.
 
 | No | Kategori | Langkah Konkret | Platform / Tools | Target Output | Status |
-| :---: | :--- | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- |
 | 3.1 | **Rekap Data KPI** | Kumpulkan seluruh metrik traksi (*views*, klik, balasan klien, kelulusan tes, dan pendapatan) dari semua jalur ke satu tabel. | Google Sheets / Obsidian | Data performa 14 jalur terkumpul lengkap | [ ] |
 | 3.2 | **Hitung Efisiensi Waktu** | Bagi total pendapatan (atau potensi terdekat) dengan total jam kerja di tiap jalur untuk melihat *return on time* tertinggi. | Excel / Google Sheets | Daftar peringkat jalur paling efisien | [ ] |
 | 3.3 | **Eliminasi Kejam** | Hentikan sementara (arsipkan) seluruh jalur yang menghasilkan **nol traksi** dan memiliki skor minat pribadi di bawah 3/5. | Catatan / Tracker | Maksimal tersisa **2–3 jalur fokus utama** | [ ] |
@@ -83,7 +83,7 @@ Setelah seluruh jalur di Fase 1 dan Fase 2 sempat dijalankan, fase ini bertujuan
 Di fase ini, Anda beralih dari sekadar "mencoba" menjadi "membangun mesin" agar pendapatan meningkat tanpa harus menambah jam kerja secara linear.
 
 | No | Kategori | Langkah Konkret | Platform / Tools | Target Output | Status |
-| :---: | :--- | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- |
 | 4.1 | **Buat SOP & Templat** | Dokumentasikan langkah kerja berulang (struktur naskah, *preset* edit CapCut, templat proposal, *prompt* AI terbaik) agar waktu pengerjaan terpangkas 50%. | Obsidian / Notion | 1 dokumen SOP per jalur fokus utama | [ ] |
 | 4.2 | **Sistem *Batching*** | Kerjakan produksi secara borongan di akhir pekan (misal: rekam 7 video atau edit 14 klip sekaligus) lalu jadwalkan unggah otomatis untuk seminggu penuh. | Metricool, Buffer, YT Studio | Stok konten 7 hari ke depan selalu aman | [ ] |
 | 4.3 | **Reinvestasi Profit Pertama** | Gunakan sebagian uang hasil cuan pertama (bukan uang pribadi) untuk *upgrade* alat yang paling menghemat waktu (misal: OpusClip tanpa *watermark*, ElevenLabs, atau domain sendiri). | Profit Side Hustle | 1–2 alat berbayar dibiayai penuh dari profit | [ ] |
@@ -98,9 +98,13 @@ Di fase ini, Anda beralih dari sekadar "mencoba" menjadi "membangun mesin" agar 
 Fase pengamanan hasil kerja keras agar penghasilan sampingan (Rupiah & Dolar) tidak habis untuk konsumsi sesaat dan tetap patuh regulasi.
 
 | No | Kategori | Langkah Konkret | Platform / Tools | Target Output | Status |
-| :---: | :--- | :--- | :--- | :--- | :---: |
+| --- | --- | --- | --- | --- | --- |
 | 5.1 | **Pemisahan Rekening** | Pisahkan rekening penampung hasil *side hustle* (IDR & USD) dari rekening gaji/kebutuhan harian agar arus kas mudah dilacak. | Bank lokal + Payoneer / Wise | Rekening khusus *side hustle* terpisah rapi | [ ] |
 | 5.2 | **Optimasi Pencairan USD** | Tarik dana USD dari Payoneer/Wise/PayPal secara berkala dalam jumlah lebih besar (bukan recehan tiap hari) untuk menekan biaya admin dan selisih kurs. | Wise / Payoneer | Jadwal pencairan rutin (misal: 1x per bulan) | [ ] |
 | 5.3 | **Pencatatan Pajak & W-8BEN** | Catat seluruh pemasukan bersih bulanan dan simpan bukti potong pajak AS (jika ada) untuk pelaporan SPT Tahunan PPh Orang Pribadi secara tertib. | Spreadsheet Pembukuan | Laporan rekap penghasilan tambahan siap lapor | [ ] |
 | 5.4 | **Alokasi Profit (50/30/20)** | Terapkan pembagian profit otomatis: **50%** masuk ke aset investasi/dana darurat, **30%** diputar kembali untuk modal pengembangan/alat, **20%** untuk *self-reward*. | Rekening investasi / RDN | Aturan alokasi berjalan konsisten tiap bulan | [ ] |
 | 5.5 | **Konversi ke Aset Pasif** | Alihkan sebagian surplus kas dari jalur aktif (seperti *freelance*/AI Trainer) ke jalur yang bersifat aset jangka panjang (produk digital, kanal YouTube *evergreen*, atau instrumen investasi). | YouTube, Gumroad, Sekuritas | Pendapatan mulai tumbuh tidak bergantung 100% pada jam kerja | [ ] |
+
+---
+
+[[00 - Index Side Hustle Digital 2026-2027|← Kembali ke Index]] | Sebelumnya: [[06 - Paket Persiapan Siap Pakai (CV, Skrip, Outreach & Prompt)|Paket Persiapan Siap Pakai]] | Selanjutnya: [[08 - Analisis Amazon KDP & 7 Alternatif Baru|Analisis Amazon KDP & 7 Alternatif Baru →]]
