@@ -6,7 +6,7 @@ tags:
   - index
 ---
 
-Selamat datang di **Digital Garden** — pusat catatan, panduan praktis *side hustle* digital, AI, *affiliate marketing*, keuangan pribadi, serta kumpulan transkrip blog post terkurasi dalam Bahasa Indonesia.
+Selamat datang di **Digital Garden** — pusat catatan, panduan praktis *side hustle* digital, AI, *affiliate marketing*, Amazon KDP, keuangan pribadi, serta kumpulan transkrip blog post terkurasi dalam Bahasa Indonesia.
 
 > [!tip] Cara Menjelajahi Situs
 > - Gunakan bilah pencarian di sidebar kiri (atau tekan `Ctrl+K` / `Cmd+K`) untuk mencari topik, platform, atau kata kunci di seluruh catatan.
@@ -16,7 +16,8 @@ Selamat datang di **Digital Garden** — pusat catatan, panduan praktis *side hu
 
 Panduan komprehensif yang merangkum peta peluang penghasilan digital dari awal hingga eksekusi:
 
-- [[Panduan Lengkap Side Hustle Digital|Panduan Lengkap Side Hustle Digital 2026: Lokal, Global, AI & Alternatif]] — Peta lengkap peluang digital 2026, strategi Rupiah & Dolar, *Sprint 14 Hari*, *KPI Tracker*, dan otomasi AI gratis.
+- [[Side-Hustle-Digital-2026-2027/00 - Index Side Hustle Digital 2026-2027|Seri Side Hustle Digital 2026–2027 (15 Bab Terstruktur)]] — Panduan modular lengkap: strategi Rupiah vs Dolar, *Sprint 14 Hari*, *KPI Tracker*, stack AI 100% gratis, Amazon KDP, *Game & 3D Assets*, bedah realita, keamanan akun, hingga proyeksi ekonomi digital 2027.
+- [[Cuan/Panduan Lengkap Side Hustle Digital|Panduan Lengkap Side Hustle Digital 2026 (Versi Ringkas 1 Halaman)]] — Ringkasan lengkap dalam satu catatan panjang.
 
 ## Koleksi Playlist YouTube
 
@@ -29,6 +30,11 @@ Kumpulan ratusan transkrip video YouTube yang telah dirapikan menjadi artikel bl
 ## Catatan & Panduan
 
 Koleksi riset lapangan, *thread* terkurasi, dan panduan teknis yang tersimpan di folder `Cuan/`:
+
+### Amazon KDP & Buku AI
+- [[Cuan/Panduan Lengkap Amazon KDP untuk Pemula Dari Nol hingga Penjualan Pertama dan Scaling|Panduan Lengkap Amazon KDP untuk Pemula: Dari Nol hingga Penjualan Pertama dan Scaling]]
+- [[Cuan/Panduan Realistis Membangun Pendapatan Penuh Waktu dengan Amazon KDP|Panduan Realistis Membangun Pendapatan Penuh Waktu dengan Amazon KDP]]
+- [[Cuan/Cara Menulis Seluruh Buku dari Nol Menggunakan AI (Panduan Lengkap Co-author.ai)|Cara Menulis Seluruh Buku dari Nol Menggunakan AI (Panduan Lengkap Co-author.ai)]]
 
 ### Affiliate Marketing
 - [[Cuan/Panduan Lengkap Amazon Affiliate Marketing untuk Pemula (2026)|Panduan Lengkap Amazon Affiliate Marketing untuk Pemula (2026)]]
